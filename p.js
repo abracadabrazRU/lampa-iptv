@@ -4183,6 +4183,8 @@ if (typeof Element !== 'undefined' && !Element.prototype.closest) {  Element.pro
           }, 60);
         }
       };
+      if (window.iptv_mobile) detWrap.addClass('selector');
+      detWrap.on('hover:enter', function (e) { toggleDetDrawer(e); });
       detWrap.addEventListener('touchstart', toggleDetDrawer, true);
       detWrap.addEventListener('click', toggleDetDrawer, true);
       if (chWrap) {
@@ -4435,6 +4437,36 @@ if (typeof Element !== 'undefined' && !Element.prototype.closest) {  Element.pro
       };
 
       data.onGetProgram = function (channel, position, container) {
+        if (window.iptv_mobile && container && container[0] && container[0].parentNode) {
+          var pParent = container[0].parentNode;
+          if (!pParent.querySelector('.iptv-mob-ch-nav')) {
+            var navBox = document.createElement('div');
+            navBox.addClass('iptv-mob-ch-nav');
+            navBox.style.cssText = 'display:flex;gap:0.5em;margin-bottom:0.45em;';
+            var bPrev = document.createElement('div');
+            bPrev.addClass('selector');
+            bPrev.style.cssText = 'padding:0.35em 0.75em;background:rgba(255,255,255,0.16);border-radius:0.5em;font-size:0.85em;font-weight:700;';
+            bPrev.text('▲ Пред.');
+            var bNext = document.createElement('div');
+            bNext.addClass('selector');
+            bNext.style.cssText = 'padding:0.35em 0.75em;background:rgba(255,255,255,0.16);border-radius:0.5em;font-size:0.85em;font-weight:700;';
+            bNext.text('▼ След.');
+            var stepCh = function (dir) {
+              var curIdx = Pilot.notebook('channel');
+              if (curIdx < 0) curIdx = _this2.icons.icons_clone.indexOf(_this2._current_playing_orig);
+              var nextIdx = curIdx + dir;
+              if (nextIdx < 0) nextIdx = _this2.icons.icons_clone.length - 1;
+              if (nextIdx >= _this2.icons.icons_clone.length) nextIdx = 0;
+              Lampa.Player.close();
+              setTimeout(function () { _this2.playChannel({ position: nextIdx, total: _this2.icons.icons_clone.length }); }, 80);
+            };
+            bPrev.on('hover:enter click', function () { stepCh(-1); });
+            bNext.on('hover:enter click', function () { stepCh(1); });
+            navBox.appendChild(bPrev);
+            navBox.appendChild(bNext);
+            pParent.insertBefore(navBox, container[0]);
+          }
+        }
         update = false;
         var timeshift = channel.shift || 0;
         var program = cache[channel.id || 'none'] || [];
