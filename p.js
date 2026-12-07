@@ -3360,7 +3360,7 @@ if (typeof Element !== 'undefined' && !Element.prototype.closest) {  Element.pro
       this.built_once = false;
       this._current_channels = [];
       this._search_item = null;
-      var headEl = this.html.find('.iptv-menu__head');if (headEl && !headEl.querySelector('.iptv-menu__hd-desk')) {  var hdDesk = document.createElement('div');  hdDesk.addClass('iptv-menu__hd-desk selector' + (Compat.field('iptv_only_hd', false) ? ' active' : ''));  hdDesk.text('HD');  hdDesk.on('hover:enter', function () {    var cur = !!Compat.field('iptv_only_hd', false);    Compat.set('iptv_only_hd', !cur);    Compat.noty(!cur ? 'Фильтр: только HD / 4K' : 'Показаны все каналы');    Filters.reload();  });  headEl.append(hdDesk);}this.html.find('.iptv-menu__search').on('hover:enter', function () {
+      var headEl = this.html.find('.iptv-menu__head');if (headEl && !headEl.querySelector('.iptv-menu__hd-desk')) {  var hdDesk = document.createElement('div');  hdDesk.addClass('iptv-menu__hd-desk selector' + (Compat.field('iptv_only_hd', false) ? ' active' : ''));  hdDesk.text('HD');  hdDesk.on('hover:enter', function () {    var cur = !!Compat.field('iptv_only_hd', false);    Compat.set('iptv_only_hd', !cur);    Compat.noty(Lampa.Lang.translate(!cur ? 'iptv_hd_only_on' : 'iptv_hd_only_off'));    Filters.reload();  });  headEl.append(hdDesk);}this.html.find('.iptv-menu__search').on('hover:enter', function () {
         if (_this0._search_item) Search.find(_this0._current_channels, _this0._search_item.update);
       });
     }
@@ -3452,7 +3452,7 @@ if (typeof Element !== 'undefined' && !Element.prototype.closest) {  Element.pro
             if (actSrch && first_item) { Lampa.Utils.trigger(first_item, 'hover:enter'); return; }
             Search.find(data.playlist.channels, search_item.update);
           });
-          this.menu.append(mobile_search_button);var hdBtn = document.createElement('div');hdBtn.addClass('iptv-menu__list-item iptv-menu__hd-toggle selector' + (Compat.field('iptv_only_hd', false) ? ' active' : ''));hdBtn.text('HD');hdBtn.on('hover:enter', function () {  var cur = !!Compat.field('iptv_only_hd', false);  Compat.set('iptv_only_hd', !cur);  Compat.noty(!cur ? 'Фильтр: только HD / 4K' : 'Показаны все каналы');  Filters.reload();});this.menu.append(hdBtn);
+          this.menu.append(mobile_search_button);var hdBtn = document.createElement('div');hdBtn.addClass('iptv-menu__list-item iptv-menu__hd-toggle selector' + (Compat.field('iptv_only_hd', false) ? ' active' : ''));hdBtn.text('HD');hdBtn.on('hover:enter', function () {  var cur = !!Compat.field('iptv_only_hd', false);  Compat.set('iptv_only_hd', !cur);  Compat.noty(Lampa.Lang.translate(!cur ? 'iptv_hd_only_on' : 'iptv_hd_only_off'));  Filters.reload();});this.menu.append(hdBtn);
         }
 
         if (_this.adultView && (!_this.adultFolder || !_this.adultFolder.subs || !_this.adultFolder.subs.length)) _this.adultView = false;
@@ -4478,7 +4478,7 @@ if (typeof Element !== 'undefined' && !Element.prototype.closest) {  Element.pro
         if (nextAlt) {
           _triedUrls[nextAlt.url] = true;
           curOrig.url = nextAlt.url;
-          Compat.noty('Переключение на резерв: ' + Dedup.qualityLabel(nextAlt));
+          Compat.noty(Lampa.Lang.translate('iptv_backup_switch') + Dedup.qualityLabel(nextAlt));
           Lampa.Player.play({ title: Utils.clearChannelName(curOrig.name), url: Url.prepareUrl(nextAlt.url), tv: true });
         }
       };
@@ -4530,7 +4530,6 @@ if (typeof Element !== 'undefined' && !Element.prototype.closest) {  Element.pro
       });
     },
     destroy: function destroy() {
-      if (document.body) document.body.classList.remove('iptv-hide-nav');
       this.menu.destroy();
       this.icons.destroy();
       this.details.destroy();
@@ -4998,7 +4997,6 @@ if (typeof Element !== 'undefined' && !Element.prototype.closest) {  Element.pro
   var cur_pos = 0;
   var content_length = 0;
   var listener = Lampa.Subscribe();
-
   function nextChunk() {
     if (chunk_parse || this_res === null) return;
     chunk_parse = true;
@@ -5705,7 +5703,7 @@ if (typeof Element !== 'undefined' && !Element.prototype.closest) {  Element.pro
         },
         "default": 'adaptive_lite'
       },
-      field: { name: 'Дизайн карточек каналов' },
+      field: { name: Lampa.Lang.translate('iptv_card_design_title') },
       onChange: function () {
         var m = Compat.field('iptv_card_design', 'adaptive_lite');
         document.body.classList.remove('iptv-design-adaptive_pro', 'iptv-design-adaptive_lite', 'iptv-design-apple', 'iptv-design-prisma', 'iptv-design-tiles', 'iptv-design-grid3', 'iptv-design-grid4', 'iptv-design-minimal', 'iptv-design-large');
@@ -5778,6 +5776,10 @@ if (typeof Element !== 'undefined' && !Element.prototype.closest) {  Element.pro
     var domain = (Lampa.Manifest && Lampa.Manifest.cub_site) || 'cub.rip';
     Lampa.Lang.add({
       iptv_noprogram: { ru: 'Нет программы', en: 'No program' },
+      iptv_card_design_title: { ru: 'Дизайн карточек каналов', en: 'Channel card design' },
+      iptv_hd_only_on: { ru: 'Фильтр: только HD / 4K', en: 'Filter: HD / 4K only' },
+      iptv_hd_only_off: { ru: 'Показаны все каналы', en: 'All channels shown' },
+      iptv_backup_switch: { ru: 'Переключение на резерв: ', en: 'Switching to backup: ' },
       iptv_noload_playlist: {
         ru: 'К сожалению, загрузка плейлиста не удалась. Возможно, ваш провайдер заблокировал загрузку из внешних источников.',
         en: 'Unfortunately, the playlist download failed. Your ISP may have blocked downloads from external sources.'
